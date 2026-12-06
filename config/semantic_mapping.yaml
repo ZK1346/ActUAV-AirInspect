@@ -1,0 +1,133 @@
+# UAV-TNE Semantic Ontology Mapping (L-T-E)
+#
+# - anchors: 参照物（L阶段）供 YOLO-World 定位/粗搜索
+# - targets: 精细目标（T阶段）供 YOLO-World 贴近/精定位
+# - evidences: 局部证据（E阶段）供 VLM 构造提问模板（不用于 YOLO 扩词）
+#
+# 说明：
+# - ConceptAligner 会展平合并 anchors + targets 以支持 expand() O(1) 查询
+# - evidence 的 value 为 Prompt 模板，其中 {target} 会在代码中替换为实际目标名
+version: 4
+
+anchors:
+  house: ["house", "building", "residential building", "villa"]
+  blue_house: ["blue house", "house painted blue", "blue building"]
+  bridge: ["bridge", "overpass", "footbridge"]
+  brown_roof_house: ["brown roof house", "house with brown roof", "brown-roof house"]
+  fountain: ["fountain", "water fountain", "fountain plaza"]
+  globe: ["globe", "globe sculpture", "earth sculpture"]
+  intersection: ["intersection", "crossroad", "road junction"]
+  playground: ["playground", "play area", "children playground"]
+  small shop: ["small shop", "shop", "storefront", "kiosk"]
+  small_shop: ["small shop", "shop", "storefront", "kiosk"]
+  traffic light: ["traffic light", "traffic signal", "signal light"]
+  traffic_light: ["traffic light", "traffic signal", "signal light"]
+  bench: ["bench", "park bench"]
+
+targets:
+  air conditioner outdoor unit: ["air conditioner outdoor unit", "outdoor ac unit", "ac condenser", "air conditioning unit"]
+  amusement park: ["amusement park", "theme park", "playground park", "recreation park"]
+  basket: ["basket", "storage basket", "bin basket", "wire basket"]
+  bench: ["park bench", "wooden bench", "outdoor seat"]
+  bridge: ["bridge", "footbridge"]
+  canteen: ["canteen", "cafeteria", "dining hall", "food court"]
+  car: ["car", "vehicle", "automobile", "sedan"]
+  cart: ["cart", "trolley", "push cart", "utility cart"]
+  carving: ["carving", "relief carving", "engraving", "ornamental carving"]
+  chair: ["chair", "seat", "outdoor chair"]
+  court: ["court", "sports court", "playing court"]
+  door: ["door", "doorway", "entry door"]
+  "door & wall": ["door", "wall", "door frame", "building facade"]
+  door handle: ["door handle", "handle", "doorknob", "door knob"]
+  fountain: ["fountain", "water fountain"]
+  fountain lake water: ["fountain lake water", "fountain lake", "pond water", "water surface"]
+  fountain_lake: ["fountain lake", "pond fountain", "decorative lake"]
+  goal: ["goal", "goalpost", "soccer goal"]
+  house: ["house", "cabin", "building"]
+  house roof: ["house roof", "roof", "rooftop", "building roof"]
+  ice_cream_cart: ["ice cream cart", "ice-cream cart", "snack cart"]
+  left house: ["left house", "house on the left", "left-side house", "left building"]
+  pillar: ["pillar", "column", "support column", "post"]
+  playground: ["playground", "play area", "kids playground"]
+  playground equipment: ["playground equipment", "play structure", "play set"]
+  playground_equipment: ["playground equipment", "play structure", "play set"]
+  rear wall: ["rear wall", "back wall", "building rear wall", "wall"]
+  roof: ["roof", "rooftop"]
+  round marker: ["round marker", "circular marker", "round sign", "circle marker"]
+  sculpture: ["sculpture", "statue", "art sculpture"]
+  sidewalk: ["sidewalk", "pavement", "walkway"]
+  slide: ["slide", "playground slide", "kids slide", "sliding board"]
+  sign: ["sign", "street sign", "road sign"]
+  small shop: ["small shop", "shop", "storefront", "kiosk"]
+  small_shop: ["small shop", "shop", "storefront", "kiosk"]
+  small_house: ["small house", "cabin", "shed", "hut"]
+  sports_field: ["sports field", "football field", "soccer pitch", "playground"]
+  stone pier: ["stone pier", "pier", "dock"]
+  stone_pier: ["stone pier", "pier", "dock"]
+  street_lamp: ["street lamp", "streetlight", "lamp post"]
+  sunshade: ["sunshade", "awning", "canopy tent", "sun shelter", "parasol"]
+  table: ["table", "outdoor table"]
+  traffic_light: ["traffic light", "traffic signal", "signal light"]
+  trash can: ["trash can", "garbage bin", "dustbin", "waste receptacle"]
+  trash_can: ["trash can", "garbage bin", "dustbin", "waste receptacle"]
+  umbrella: ["umbrella", "patio umbrella", "parasol"]
+  wall: ["wall", "building wall", "brick wall"]
+  window: ["window", "glass window"]
+  window protective net screw: ["window protective net screw", "window screw", "screw", "protective net screw"]
+  window screw: ["window screw", "screw", "window frame screw", "fastener"]
+  windows: ["window", "windows", "glass window"]
+  yard: ["yard", "courtyard", "front yard", "backyard"]
+  zebra crossing: ["zebra crossing", "crosswalk", "pedestrian crossing", "striped crossing"]
+
+evidences:
+  # 通用状态与属性
+  count: "How many {target}s are clearly visible in this image? Reply with a number only."
+  amount: "How many {target}s are visible in this image? Reply with a number only."
+  color: "What is the dominant color of the {target} in this image?"
+  existence: "Is there a {target} clearly visible in this image? Answer yes or no."
+  empty: "Is the inside of the {target} empty? Answer yes or no."
+  inside empty: "Is the inside of the {target} empty? Answer yes or no."
+  open umbrella: "Is the {target} open? Answer yes or no."
+  spraying water: "Is the {target} currently spraying water? Answer yes or no."
+  collapse: "Does the {target} appear to be collapsed or broken down? Answer yes or no."
+  broken: "Does the {target} look broken? Answer yes or no."
+  closed: "Is the {target} closed? Answer yes or no."
+  working status: "Is the {target} working normally? Answer yes or no."
+  wear: "Is there visible wear on the {target}? Answer yes or no."
+  worn: "Is the {target} visibly worn? Answer yes or no."
+  rust: "Is there visible rust on the {target}? Answer yes or no."
+  safety: "Does the {target} appear safe and intact? Answer yes or no."
+  text: "Is there readable text on the {target}? Answer yes or no."
+  items: "Are there visible items on or in the {target}? Answer yes or no."
+  garbage: "Is there visible garbage in or around the {target}? Answer yes or no."
+  number of chairs: "How many chairs are visible near the {target}? Reply with a number only."
+  windows: "Are the windows of the {target} clearly visible? Answer yes or no."
+  bench: "Is the bench clearly visible in this image? Answer yes or no."
+  car: "Is the car clearly visible in this image? Answer yes or no."
+  fountain: "Is the fountain clearly visible in this image? Answer yes or no."
+  ice cream: "Is there visible ice cream related content near the {target}? Answer yes or no."
+  ice_cream: "Is there visible ice cream related content near the {target}? Answer yes or no."
+  sunshade: "Is a sunshade clearly visible in this image? Answer yes or no."
+  umbrella: "Is an umbrella clearly visible in this image? Answer yes or no."
+  goal_net: "Is the goal net clearly visible? Answer yes or no."
+
+  # 损伤与微观瑕疵 (Damage & Defects)
+  damage: "Is there any visible damage on the {target}? Answer yes or no."
+  damages: "Are there multiple damages visible on the {target}? Answer yes or no."
+  dent on the foot pedal: "Is there a visible dent on the foot pedal of the {target}? Answer yes or no."
+  fine crack on the left armrest: "Is there a fine crack visible on the left armrest of the {target}? Answer yes or no."
+  lid hinge rust: "Is there visible rust on the lid hinge of the {target}? Answer yes or no."
+  peeling paint on the backrest: "Is the paint peeling on the backrest of the {target}? Answer yes or no."
+  scratch on the handle: "Is there a visible scratch on the handle of the {target}? Answer yes or no."
+
+  # 局部组件 (Parts)
+  door: "Is the door of the {target} visible? Answer yes or no."
+  doorknob: "Is the doorknob of the {target} clearly visible? Answer yes or no."
+  keyhole: "Is the keyhole of the {target} visible? Answer yes or no."
+  screws on the right front leg: "Are the screws on the right front leg of the {target} visible? Answer yes or no."
+  side armrests: "Are the side armrests of the {target} clearly visible? Answer yes or no."
+  recycle symbol on the lid: "Is the recycle symbol clearly visible on the lid of the {target}? Answer yes or no."
+  roof: "Is the roof of the {target} clearly visible? Answer yes or no."
+  window: "Are the windows of the {target} clearly visible? Answer yes or no."
+  weeds: "Are there weeds growing around the {target}? Answer yes or no."
+  sports_field: "Is the {target} located on or next to a sports field? Answer yes or no."

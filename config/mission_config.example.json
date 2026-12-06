@@ -1,0 +1,147 @@
+{
+  "mission_name": "actuav_airinspect_template",
+  "description": "Template for ActUAV evaluation. Fill simulator and scene-specific settings locally.",
+  "llm": {
+    "qwen_api_key": "",
+    "description": "千问文本LLM API密钥（用于自然语言任务解析），也可以使用环境变量 QWEN_LLM_API_KEY"
+  },
+  "vlm": {
+    "qwen_api_key": "",
+    "description": "千问VLM API密钥（用于视觉理解和C阶段决策），也可以使用环境变量 QWEN_VLM_API_KEY"
+  },
+  "waypoints": [],
+  "flight_parameters": {
+    "velocity": 3.0,
+    "takeoff_height": 5.0,
+    "stabilization_time": 1.0
+  },
+  "sampling_strategy": {
+    "type": "hybrid",
+    "waypoint_sampling": {
+      "enabled": true,
+      "min_frames": 3,
+      "max_frames": 8,
+      "interval_seconds": 0.1,
+      "stable_needed": 3,
+      "pose_move_thresh": 0.02,
+      "distance_threshold": 0.6,
+      "velocity_threshold": 0.3,
+      "max_stability_checks": 100,
+      "stability_timeout": 10.0,
+      "max_collection_time": 60.0,
+      "yaw_change_thresh": 1.0,
+      "view_unique_needed": 2,
+      "enable_rotation": true,
+      "enable_adaptive_rotation": true,
+      "use_gimbal_rotation": false,
+      "description_rotation": "use_gimbal_rotation=true: 云台旋转（只旋转摄像头，机体不旋转，无位置偏移，但主视图看不到旋转效果）。设为false: 机体旋转（整个无人机旋转，主视图可见，但会有位置偏移）",
+      "gimbal_camera_name": "FrontRGB",
+      "gimbal_depth_camera_name": "FrontDepth",
+      "gimbal_camera_x": 0.35,
+      "gimbal_camera_y": 0.0,
+      "gimbal_camera_z": 0.08,
+      "gimbal_camera_pitch": -2.0,
+      "gimbal_camera_roll": 0.0,
+      "settle_time": 0.15,
+      "ecs_bins": [
+        30,
+        60
+      ],
+      "normal": {
+        "angles": 8,
+        "rate": 2,
+        "dwell": 0.5,
+        "max_frames": 8
+      },
+      "complex": {
+        "angles": 12,
+        "rate": 2,
+        "dwell": 0.5,
+        "max_frames": 12
+      },
+      "very_complex": {
+        "angles": 16,
+        "rate": 2,
+        "dwell": 0.5,
+        "max_frames": 16
+      },
+      "novelty": {
+        "enable": false,
+        "method": "histogram",
+        "hist_bins": 32,
+        "thresh": 0.12,
+        "early_stop_k": 2,
+        "description": "Novelty早停机制（可插拔优化），初期建议关闭，系统稳定后再开启"
+      },
+      "description": "自适应航点采样：ECS驱动三档配置，成本控制（帧上限+Novelty早停），覆盖360度"
+    },
+    "path_sampling": {
+      "enabled": true,
+      "min_rate_hz": 5.0,
+      "max_rate_hz": 10.0,
+      "rate_hz": 7.5,
+      "description": "飞行段自适应采样：5-10 Hz（根据速度），轻量深度+降采样LiDAR"
+    },
+    "event_sampling": {
+      "enabled": false,
+      "description": "关键事件采样（未来扩展）"
+    }
+  },
+  "sensors": {
+    "cameras": [
+      {
+        "name": "FrontRGB",
+        "type": "Scene",
+        "enabled": true
+      },
+      {
+        "name": "FrontDepth",
+        "type": "DepthPlanar",
+        "enabled": true
+      },
+      {
+        "name": "DownwardRGB",
+        "type": "Scene",
+        "enabled": true
+      },
+      {
+        "name": "DownwardDepth",
+        "type": "DepthPlanar",
+        "enabled": true
+      }
+    ],
+    "lidar": {
+      "name": "LidarSensor",
+      "enabled": true
+    },
+    "imu": {
+      "enabled": true
+    }
+  },
+  "output": {
+    "base_dir": "results/ActUAV",
+    "structure": "standard",
+    "save_visualization_depth": true,
+    "save_ply_pointcloud": true,
+    "jpeg_quality": 90,
+    "description": "飞行段RGB用JPEG质量90，航点RGB用PNG无损"
+  },
+  "avoidance": {
+    "enabled": true,
+    "config_path": "",
+    "description": "避障保障配置"
+  },
+  "lte_state_machine": {
+    "description": "可选：写入 LTEStateMachine 支持的 config 键（见 lte_state_machine.py 中 self.config.get），用于成组超参；description 键不会传入状态机。"
+  },
+  "lte_ablation": {
+    "vlm_midflight_rescue": true,
+    "e_enable_quality_gate": true,
+    "g_scale_enable": true,
+    "g_center_enable": true,
+    "g_clear_enable": true,
+    "e_clear_hover_settle_sec": 1.5,
+    "e_clear_hover_fut_timeout_sec": 2.0,
+    "description": "vlm_midflight_rescue=false：关闭飞行途中 VLM 兜底；e_enable_quality_gate=false：关闭 E 阶段 CDQG 微调（直接终态拍摄）。g_scale/center/clear：E 相子门控。e_clear_hover_settle_sec：G_clear 开启时 hover 后额外静置秒数（超参组1：可扫 0.5/1.5/2.5）。e_clear_hover_fut_timeout_sec：hover 等待 Future 超时。"
+  }
+}
