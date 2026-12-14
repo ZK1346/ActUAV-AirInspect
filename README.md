@@ -3,8 +3,11 @@
 Official project repository for the AAAI-27 paper:
 
 > **Bridging the Reachability-Completion Gap in Active UAV Vision-Language Navigation: A Benchmark and Framework**<br>
-> Lin Zhao, Xiangxian Li*, Yang Gu, Anran Lu, Yawen Zheng, Haiyan Li, Juan Liu, Yulong Bian, Di Huang
+> Lin Zhao, Xiangxian Li\*, Yang Gu, Anran Lu, Yawen Zheng, Haiyan Li, Juan Liu, Yulong Bian, Di Huang
+>
+> \*Corresponding author
 
+> [!NOTE]
 > **Release notice:** This is the initial project page. We plan to release the full **AirInspect** benchmark—including task annotations, evaluation scripts, and environment setup details—and the **ActUAV** codebase before the paper's official publication.
 
 ## Overview
