@@ -1,1 +1,1 @@
-13213456
+This file mainly contains the images needed for the project.
