@@ -24,10 +24,8 @@ Most UAV vision-language navigation benchmarks evaluate whether an agent reaches
 - **800 inspection tasks** across three simulated urban environments built with Unreal Engine 4 and AirSim.
 - **Three difficulty dimensions:** starting visibility ($V$), evidence clarity ($C$), and semantic reasoning ($R$), forming eight diagnostic partitions.
 
-<!-- Figure 2 placeholder. Replace this note with:
 ![AirInspect Benchmark Overview](assets/figures/figure2.png)
--->
-> **Figure 2 placeholder** — AirInspect benchmark overview. Add the figure at `assets/figures/figure2.png`.
+> **Figure 2** — AirInspect benchmark overview.
 
 ## ActUAV Framework
 
@@ -37,10 +35,8 @@ ActUAV organizes UAV inspection into three stages:
 2. **Phases L–T — Semantic Navigation:** combines open-vocabulary visual tracking and image-based visual servoing with event-triggered VLM recovery.
 3. **Phase E — Evidence Viewpoint Refinement:** applies bounded target-scale and horizontal-centering rules, followed by hover settling before evidence capture.
 
-<!-- Figure 3 placeholder. Replace this note with:
 ![ActUAV Framework Overview](assets/figures/figure3.png)
--->
-> **Figure 3 placeholder** — ActUAV framework overview. Add the figure at `assets/figures/figure3.png`.
+> **Figure 3** — ActUAV framework overview.
 
 ## Release Roadmap
 
